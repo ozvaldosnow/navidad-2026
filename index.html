@@ -143,7 +143,7 @@ var SFX={jump:function(){beep(300,.16,'square',.05,420);},hit:function(){noise(.
 /* ---------- estado ---------- */
 var st='load',ci=0,ki=[0,0,0,0],ch=CH[0],time=0,t=0,dist=0,spd=0,scroll=0,hits=0,py=0,vy=0,duck=false,inv=0,obs=[],spawnT=0,gap=70,gapT=70,bub=null,bubT=0,shake=0,sc=null,PX=80,frame=0,fT=0,best={},DPR=1;
 var LIVES=5,GAPS=[62,54,46,38,31];
-try{best=JSON.parse(localStorage.getItem('nav26')||'{}');}catch(e){best={};}
+try{best=JSON.parse(localStorage.getItem('nav26r2')||'{}');}catch(e){best={};}
 try{var sv=JSON.parse(localStorage.getItem('nav26sel')||'null');if(sv){ci=sv.c||0;}}catch(e){}
 var snow=[],stars=[],houses=[],trees=[];
 function rnd(a,b){return a+Math.random()*(b-a);}
@@ -199,7 +199,7 @@ function hit(){
 }
 function caught(){
   st='caught';sc={t:0,g0:gap+chOff,played:{}};musicStop();SFX.lose();
-  var m=Math.floor(dist/12);if(!best[ch.k]||m>best[ch.k]){best[ch.k]=m;try{localStorage.setItem('nav26',JSON.stringify(best));}catch(e){}}
+  var m=Math.floor(dist/12);if(!best[ch.k]||m>best[ch.k]){best[ch.k]=m;try{localStorage.setItem('nav26r2',JSON.stringify(best));}catch(e){}}
 }
 function update(dt){
   time+=dt;sPh+=dt*(st==='play'?(9+spd/160):10);
